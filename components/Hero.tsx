@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowDown, FileText } from 'lucide-react';
-import { ABOUT_TEXT, PROFILE_IMAGE } from '../constants';
+import { ArrowDown, FileText, Lightbulb, Sparkles } from 'lucide-react';
+import { ABOUT_TEXT } from '../constants';
 
 export const Hero: React.FC = () => {
   return (
@@ -12,20 +12,34 @@ export const Hero: React.FC = () => {
 
       <div className="max-w-4xl mx-auto px-6 relative z-10 text-center flex flex-col items-center">
         
-        {/* Profile Photo Container - animate fade in */}
-        <div className="relative mb-10 group opacity-0 animate-fade-in-up">
-            {/* Decorative blob behind the image - shape matched to square frame */}
-            <div className="absolute -inset-4 bg-gradient-to-tr from-amber-200 to-stone-200 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
+        {/* Animated Icon Container */}
+        <div className="relative mb-10 opacity-0 animate-fade-in-up flex justify-center items-center">
+            {/* Pulsating Glow Background */}
+            <div className="absolute w-32 h-32 bg-amber-300/40 rounded-full blur-2xl animate-pulse" />
+            <div className="absolute w-20 h-20 bg-amber-100/60 rounded-full blur-xl animate-bounce-slow" />
             
-            {/* Switched to rounded-2xl for a modern square look. Increased size for better visibility. */}
-            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-2xl border-[6px] border-stone-50 shadow-2xl shadow-amber-900/20 overflow-hidden z-10 transform transition-transform duration-500 hover:scale-[1.01]">
-               <img 
-                 src={PROFILE_IMAGE} 
-                 alt="Malik Harris" 
-                 // object-center ensures the image is centered within the square frame, preventing the top/face from being cut off if it was bottom-aligned, and vice versa.
-                 className="w-full h-full object-cover object-center"
-               />
+            {/* Lightbulb Icon */}
+            <div className="relative z-10 text-stone-800">
+              <Lightbulb 
+                size={80} 
+                strokeWidth={1}
+                className="text-stone-800 drop-shadow-sm fill-amber-100/20"
+              />
+              {/* Filament Glow */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-amber-400/30 rounded-full blur-md animate-pulse" />
             </div>
+
+            {/* Floating Sparkles for "Idea" effect */}
+            <Sparkles 
+              size={24} 
+              className="absolute -top-2 -right-4 text-amber-600 animate-bounce delay-100" 
+              strokeWidth={1.5}
+            />
+            <Sparkles 
+              size={16} 
+              className="absolute top-8 -left-6 text-amber-700 animate-pulse delay-700" 
+              strokeWidth={1.5}
+            />
         </div>
 
         <span className="inline-block py-1 px-3 border border-amber-800/30 rounded-full text-amber-900 text-xs font-bold tracking-[0.2em] uppercase mb-6 bg-amber-50 backdrop-blur-sm opacity-0 animate-fade-in-up [animation-delay:200ms]">
