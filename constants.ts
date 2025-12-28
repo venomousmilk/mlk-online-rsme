@@ -2,7 +2,6 @@ import { Experience, Project, Skill } from './types';
 
 export const SOCIAL_LINKS = {
   email: "MalikDHarris12@Outlook.com",
-  phone: "765-438-2033",
   linkedin: "https://www.linkedin.com/in/malikharris12/",
   location: "Indianapolis, IN 46222"
 };
@@ -15,11 +14,24 @@ Adept at cross-functional collaboration, I’ve supported high-stakes campaigns,
 
 export const EXPERIENCES: Experience[] = [
   {
+    id: "quest",
+    role: "Supply Replenisher Associate",
+    company: "Quest Diagnostics",
+    period: "Jan 2025 - Present",
+    type: "Full-Time",
+    description: [
+      "Coordinate material flow and inventory accuracy across multiple laboratory and patient service sites, ensuring efficient replenishment and uninterrupted operations.",
+      "Communicate daily with cross-departmental teams to confirm product placement, manage stock discrepancies, and support workflow transparency across facilities.",
+      "Maintain detailed records, labeling systems, and visual management tools that improve tracking, reduce cycle time, and strengthen internal reporting accuracy.",
+      "Contribute to process improvement and team training initiatives, enhancing efficiency, collaboration, and information sharing within regional operations."
+    ]
+  },
+  {
     id: "gofundme",
     role: "Communications Intern",
     company: "GoFundMe",
     period: "Sept 2024 - Dec 2024",
-    type: "Contract",
+    type: "Internship",
     description: [
       "Secured 10+ media placements in top-tier national and trade outlets through strategic pitching within two weeks.",
       "Researched and pitched 10–20 fundraising stories daily, tailoring pitch angles to news cycles.",
@@ -70,6 +82,24 @@ export const EXPERIENCES: Experience[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "model-n-rainmaker",
+    title: "B2B SaaS: Model N Rainmaker '24",
+    category: "Strategic Comms & PR",
+    summary: "Orchestrated a large-scale giveback initiative for Model N's flagship conference, including executive briefing and partner coordination.",
+    fullDescription: "For the Rainmaker '24 conference, I managed the strategic partnership between Model N (a B2B SaaS leader) and Austin Angels. This involved developing the Memorandum of Understanding (MOU) to define the giveback scope and authoring the high-level talking points for Chief People Officer Laura Selig to align the initiative with Model N's 'DARE' core values. The campaign successfully integrated social impact into a major corporate event, driving both community engagement and brand equity.",
+    results: [
+      "Assembled 50 Summer Sunshine Boxes and 100+ Boredom Jars for local foster children.",
+      "Drafted C-suite keynote talking points for the Rainmaker 24 Giveback Initiative.",
+      "Secured formal MOU alignment between non-profit partners and corporate stakeholders.",
+      "Integrated 'DARE' (Dream, Align, Respect, Excel) values into external messaging."
+    ],
+    toolsUsed: ["MOU Development", "Executive Briefing", "Strategic Planning", "CSR Communication"],
+    pdfUrl: "/samples/model-n-rainmaker-giveback.pdf",
+    externalLinks: [
+      { label: "Model N Community Impact", url: "https://www.modeln.com/company/community-impact/" }
+    ]
+  },
+  {
     id: "pr-crisis",
     title: "Crisis Communication & Rapid Response",
     category: "Media Relations",
@@ -90,30 +120,8 @@ export const PROJECTS: Project[] = [
       {
         label: "Vigil Honors Two Mesa Plane Crash Victims (AZ Family)",
         url: "https://www.azfamily.com/2024/11/10/vigil-honors-two-mesa-plane-crash-victims/"
-      },
-      {
-        label: "Longtime CNY Resident Dies in Hurricane Milton (Syracuse.com)",
-        url: "https://www.syracuse.com/news/2024/10/longtime-central-ny-resident-dies-in-hurricane-miltons-fury-after-retiring-to-florida-just-7-months-ago.html"
-      },
-      {
-        label: "Death of Popular Student Athlete Stuns Los Lunas High (ABQ Journal)",
-        url: "https://www.abqjournal.com/news/death-of-popular-student-athlete-stuns-los-lunas-high/article_b354c800-872a-11ef-8a3c-e76416ce2572.html"
       }
     ]
-  },
-  {
-    id: "blast-media",
-    title: "B2B SaaS Media Relations",
-    category: "Agency Client Work",
-    summary: "Executed targeted media campaigns for B2B SaaS clients at BLASTMedia, driving coverage in trade and national publications.",
-    fullDescription: "At BLASTMedia, I managed media relations for a roster of B2B SaaS clients. My work focused on building targeted media lists, conducting deep competitor research, and drafting briefing materials for C-suite interviews. I consistently monitored coverage and produced detailed reports to demonstrate value and ROI to clients.",
-    results: [
-      "Built and maintained targeted media lists for niche SaaS verticals.",
-      "Produced monthly coverage reports tracking key success metrics.",
-      "Drafted comprehensive briefing sheets for executive interviews."
-    ],
-    toolsUsed: ["Muck Rack", "Cision", "Media Relations", "B2B Strategy"],
-    pdfUrl: "/samples/blast-media-sample.pdf"
   },
   {
     id: "content-campaign",
@@ -142,24 +150,9 @@ export const PROJECTS: Project[] = [
     ],
     toolsUsed: ["Hootsuite", "Google Analytics", "Canva", "WordPress"],
     pdfUrl: "/samples/social-strategy-sample.pdf"
-  },
-  {
-    id: "award-writing",
-    title: "PRSA Award Submissions",
-    category: "Technical Writing",
-    summary: "Authored successful award entries for PRSA Pinnacle Awards, highlighting storytelling and campaign results.",
-    fullDescription: "I authored PRSA Pinnacle Award entries based on clients' previous campaigns. This process involved conducting thorough interviews via email, Zoom, and phone to gather data, and then crafting compelling narratives that highlighted the strategic value and results of the campaigns.",
-    results: [
-      "Successful award recognitions for agency clients.",
-      "Demonstrated ability to translate data into award-winning narratives.",
-      "Conducted comprehensive research and interviews."
-    ],
-    toolsUsed: ["Technical Writing", "Interviewing", "Storytelling", "Research"],
-    pdfUrl: "/samples/award-writing-sample.pdf"
   }
 ];
 
-// Comprehensive flattened list of skills
 export const SKILLS: Skill[] = [
   "Media Relations", 
   "Strategic Pitching", 

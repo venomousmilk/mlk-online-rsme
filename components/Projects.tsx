@@ -1,190 +1,263 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { PROJECTS } from '../constants';
 import { Project } from '../types';
-import { X, ArrowRight, Layers, FileText, Globe, ExternalLink, Download } from 'lucide-react';
+import { 
+  FileText, 
+  ExternalLink, 
+  Download, 
+  ChevronRight, 
+  Maximize2,
+  CheckCircle2,
+  Briefcase,
+  X,
+  Eye
+} from 'lucide-react';
 
 export const Projects: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeProject, setActiveProject] = useState<Project>(PROJECTS[0]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const viewerRef = useRef<HTMLDivElement>(null);
+
+  const handleProjectSelect = (project: Project) => {
+    setActiveProject(project);
+    if (window.innerWidth < 1024 && viewerRef.current) {
+      viewerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   return (
-    <section id="projects" className="py-24 bg-stone-50">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-16">
-          <h2 className="font-serif text-4xl text-stone-900 mb-4">Selected Work</h2>
-          <div className="w-20 h-1 bg-amber-700"></div>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {PROJECTS.map((project, index) => (
-            <div 
-              key={project.id} 
-              className={`group bg-white p-8 border border-stone-200 hover:border-amber-700/50 hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col items-start ${
-                // If there's an odd number of projects, make the last one span full width for better layout
-                index === PROJECTS.length - 1 && PROJECTS.length % 2 !== 0 ? 'md:col-span-2' : ''
-              }`}
-              onClick={() => setSelectedProject(project)}
-            >
-              <div className="mb-4 inline-block px-3 py-1 bg-stone-100 text-stone-600 text-xs font-bold tracking-wider uppercase rounded-sm">
-                {project.category}
-              </div>
-              <h3 className="font-serif text-2xl text-stone-900 mb-4 group-hover:text-amber-800 transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-stone-600 mb-6 leading-relaxed flex-grow">
-                {project.summary}
-              </p>
-              <button 
-                className="text-amber-800 font-bold text-sm tracking-wide uppercase border-b border-amber-800/30 pb-1 group-hover:border-amber-800 flex items-center gap-2 transition-all"
-              >
-                Learn More <ArrowRight size={16} />
-              </button>
+    <>
+      <section id="projects" className="py-24 bg-stone-50 border-y border-stone-200">
+        <div className="max-w-6xl mx-auto px-6">
+          
+          {/* Section Header */}
+          <div className="mb-16">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-8 bg-amber-700"></span>
+              <h2 className="font-serif text-4xl text-stone-900">Work Samples</h2>
             </div>
-          ))}
-        </div>
-      </div>
+            <p className="text-stone-600 max-w-xl text-lg leading-relaxed">
+              Explore my portfolio of strategic documents, press releases, and executive briefing materials. Click any sample to view the full document and strategic overview.
+            </p>
+          </div>
 
-      {/* Project Modal */}
-      {selectedProject && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm" onClick={() => setSelectedProject(null)}>
-          <div 
-            className={`bg-stone-50 w-full max-w-4xl ${selectedProject.pdfUrl ? 'h-[90vh]' : 'max-h-[90vh]'} overflow-y-auto shadow-2xl relative animate-in fade-in zoom-in duration-300 flex flex-col`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button 
-              className="absolute top-4 right-4 p-2 bg-stone-200 hover:bg-stone-300 rounded-full transition-colors text-stone-800 z-10"
-              onClick={() => setSelectedProject(null)}
-            >
-              <X size={24} />
-            </button>
-
-            <div className="p-8 md:p-12 flex-grow flex flex-col">
-              <span className="text-amber-700 font-bold tracking-widest text-xs uppercase block mb-3">
-                {selectedProject.category}
-              </span>
-              <h3 className="font-serif text-3xl md:text-4xl text-stone-900 mb-8 border-b border-stone-200 pb-6">
-                {selectedProject.title}
-              </h3>
-
-              {selectedProject.pdfUrl ? (
-                <div className="flex-grow flex flex-col min-h-0">
-                  <div className="flex justify-end mb-4">
-                     <a 
-                        href={selectedProject.pdfUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-sm font-bold text-amber-700 hover:text-amber-900 uppercase tracking-wide"
-                      >
-                        <Download size={16} /> Download PDF
-                      </a>
+          <div className="flex flex-col lg:flex-row gap-8 items-start">
+            
+            {/* Document Selector Sidebar */}
+            <div className="w-full lg:w-80 flex flex-col gap-2 sticky top-24">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 mb-2 px-2">Portfolio Directory</p>
+              {PROJECTS.map((project) => (
+                <button
+                  key={project.id}
+                  onClick={() => handleProjectSelect(project)}
+                  className={`
+                    flex items-center gap-4 p-4 rounded-sm transition-all duration-300 text-left group
+                    ${activeProject.id === project.id 
+                      ? 'bg-stone-900 text-white shadow-lg translate-x-1' 
+                      : 'bg-white border border-stone-200 text-stone-600 hover:border-amber-700/50 hover:bg-stone-100'}
+                  `}
+                >
+                  <div className={`
+                    w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors
+                    ${activeProject.id === project.id ? 'bg-amber-700 text-white' : 'bg-stone-100 text-stone-400 group-hover:text-amber-800'}
+                  `}>
+                    <FileText size={18} />
                   </div>
-
-                  <div className="flex-grow bg-stone-200 border border-stone-300 rounded-sm overflow-hidden relative min-h-[500px]">
-                     <iframe 
-                      src={selectedProject.pdfUrl} 
-                      className="w-full h-full absolute inset-0"
-                      title={`${selectedProject.title} PDF`}
-                    >
-                      <div className="flex flex-col items-center justify-center h-full text-stone-500 p-6 text-center">
-                        <FileText size={48} className="mb-4 text-stone-400" />
-                        <p className="mb-4">Unable to display PDF directly.</p>
-                        <a 
-                          href={selectedProject.pdfUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="px-6 py-2 bg-amber-700 text-white rounded hover:bg-amber-800 transition-colors font-bold uppercase text-sm tracking-wide"
-                        >
-                          Download PDF
-                        </a>
-                      </div>
-                    </iframe>
-                  </div>
-                  
-                  {selectedProject.externalLinks && (
-                    <div className="pt-6 mt-6 border-t border-stone-200">
-                      <h4 className="font-serif text-lg text-stone-900 mb-4 flex items-center gap-2">
-                        <Globe size={18} className="text-amber-700" />
-                        Media Coverage & Mentions
-                      </h4>
-                      <div className="grid gap-3">
-                        {selectedProject.externalLinks.map((link, idx) => (
-                          <a 
-                            key={idx}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between p-4 bg-white border border-stone-200 hover:border-amber-700/50 hover:shadow-sm transition-all group rounded-sm"
-                          >
-                            <span className="text-stone-700 font-medium group-hover:text-amber-800 pr-4">{link.label}</span>
-                            <ExternalLink size={16} className="text-stone-400 group-hover:text-amber-700 flex-shrink-0" />
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="space-y-8">
-                  <div>
-                    <h4 className="font-serif text-xl text-stone-800 mb-3">Overview</h4>
-                    <p className="text-stone-600 leading-relaxed text-lg">
-                      {selectedProject.fullDescription}
+                  <div className="flex-grow min-w-0">
+                    <h4 className="text-sm font-bold truncate leading-tight uppercase tracking-wide">
+                      {project.title}
+                    </h4>
+                    <p className={`text-[10px] uppercase tracking-wider mt-1 ${activeProject.id === project.id ? 'text-stone-400' : 'text-stone-400'}`}>
+                      {project.category}
                     </p>
                   </div>
+                  <ChevronRight 
+                    size={16} 
+                    className={`flex-shrink-0 transition-transform ${activeProject.id === project.id ? 'translate-x-1 opacity-100' : 'opacity-0'}`} 
+                  />
+                </button>
+              ))}
+            </div>
 
-                  <div className="bg-stone-100 p-6 rounded-lg border border-stone-200">
-                    <h4 className="font-serif text-lg text-stone-800 mb-4 flex items-center gap-2">
-                      <Layers size={18} className="text-amber-700" />
-                      Key Results
-                    </h4>
-                    <ul className="space-y-2">
-                      {selectedProject.results.map((result, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-stone-700">
-                          <span className="block w-1.5 h-1.5 mt-2 rounded-full bg-amber-700 flex-shrink-0" />
-                          <span>{result}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-sm text-stone-500 uppercase tracking-wider mb-3">Tools & Technologies</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.toolsUsed.map((tool) => (
-                        <span key={tool} className="px-3 py-1 bg-white border border-stone-300 text-stone-600 text-sm rounded-full">
-                          {tool}
-                        </span>
-                      ))}
+            {/* Main Showcase Viewer */}
+            <div ref={viewerRef} className="flex-grow w-full">
+              <div className="bg-white border border-stone-200 shadow-2xl rounded-sm overflow-hidden flex flex-col">
+                
+                {/* Viewer Toolbar */}
+                <div className="bg-stone-100 border-b border-stone-200 p-4 flex flex-wrap justify-between items-center gap-4 px-6">
+                  <div className="flex items-center gap-3">
+                    <div className="px-2 py-0.5 bg-amber-800 text-white text-[9px] font-bold uppercase tracking-widest rounded">
+                      {activeProject.category}
                     </div>
+                    <h3 className="text-sm font-bold text-stone-800 uppercase tracking-tight truncate max-w-[200px] md:max-w-md">
+                      {activeProject.title}
+                    </h3>
                   </div>
+                  
+                  <div className="flex items-center gap-3">
+                    <button 
+                      onClick={toggleModal}
+                      className="flex items-center gap-2 text-[10px] font-bold text-stone-500 hover:text-amber-800 uppercase tracking-widest transition-colors bg-white px-3 py-2 border border-stone-200 rounded-sm shadow-sm"
+                    >
+                      <Maximize2 size={12} /> Expand
+                    </button>
+                    {activeProject.pdfUrl && (
+                      <a 
+                        href={activeProject.pdfUrl} 
+                        download
+                        className="flex items-center gap-2 text-[10px] font-bold text-white bg-stone-800 hover:bg-amber-800 uppercase tracking-widest transition-colors px-3 py-2 rounded-sm shadow-sm"
+                      >
+                        <Download size={12} /> Save
+                      </a>
+                    )}
+                  </div>
+                </div>
 
-                  {selectedProject.externalLinks && (
-                    <div className="pt-6 border-t border-stone-200">
-                      <h4 className="font-serif text-lg text-stone-900 mb-4 flex items-center gap-2">
-                        <Globe size={18} className="text-amber-700" />
-                        Related Links
-                      </h4>
-                      <div className="grid gap-3">
-                        {selectedProject.externalLinks.map((link, idx) => (
-                          <a 
-                            key={idx}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between p-4 bg-white border border-stone-200 hover:border-amber-700/50 hover:shadow-sm transition-all group rounded-sm"
-                          >
-                            <span className="text-stone-700 font-medium group-hover:text-amber-800">{link.label}</span>
-                            <ExternalLink size={16} className="text-stone-400 group-hover:text-amber-700 flex-shrink-0" />
-                          </a>
-                        ))}
+                {/* PDF Preview Frame with "Click to Blow Up" overlay */}
+                <div 
+                  className="bg-stone-300 aspect-[3/4] md:aspect-auto md:h-[650px] relative group cursor-zoom-in"
+                  onClick={toggleModal}
+                >
+                  {activeProject.pdfUrl ? (
+                    <>
+                      <iframe 
+                        src={`${activeProject.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`}
+                        className="w-full h-full border-none pointer-events-none"
+                        title={activeProject.title}
+                      />
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 bg-stone-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white backdrop-blur-[1px]">
+                        <Eye size={48} className="mb-4 stroke-white" strokeWidth={1} />
+                        <span className="text-xs font-bold uppercase tracking-[0.3em]">Click to Blow Up</span>
                       </div>
+                    </>
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-stone-500 p-12 text-center">
+                      <Briefcase size={48} strokeWidth={1} className="mb-4 opacity-30" />
+                      <p className="font-serif italic text-lg">Detailed documentation available upon request.</p>
                     </div>
                   )}
                 </div>
-              )}
+
+                {/* Brief Description Beneath PDF */}
+                <div className="p-8 md:p-12">
+                  <div className="max-w-3xl">
+                    <h4 className="text-[11px] font-bold uppercase tracking-[0.3em] text-amber-800 mb-6">Strategic Overview</h4>
+                    <p className="text-stone-700 text-lg leading-relaxed mb-10 font-sans">
+                      {activeProject.fullDescription}
+                    </p>
+
+                    <div className="grid md:grid-cols-2 gap-12">
+                      <div>
+                        <h5 className="text-xs font-bold uppercase tracking-widest text-stone-900 mb-6 flex items-center gap-2">
+                          <CheckCircle2 size={14} className="text-amber-700" /> Key Impact
+                        </h5>
+                        <ul className="space-y-4">
+                          {activeProject.results.map((result, idx) => (
+                            <li key={idx} className="flex items-start gap-3 group">
+                              <span className="mt-1 w-1.5 h-1.5 rounded-full bg-stone-300 group-hover:bg-amber-700 transition-colors shrink-0" />
+                              <span className="text-stone-600 text-sm leading-snug">{result}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h5 className="text-xs font-bold uppercase tracking-widest text-stone-900 mb-6">Competencies Applied</h5>
+                        <div className="flex flex-wrap gap-2">
+                          {activeProject.toolsUsed.map((tool) => (
+                            <span key={tool} className="px-3 py-1 bg-stone-50 border border-stone-200 text-stone-500 text-[10px] font-bold rounded-sm uppercase tracking-tight">
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                        
+                        {activeProject.externalLinks && activeProject.externalLinks.length > 0 && (
+                          <div className="mt-8">
+                            <h5 className="text-xs font-bold uppercase tracking-widest text-stone-900 mb-4">Coverage</h5>
+                            <div className="flex flex-col gap-2">
+                              {activeProject.externalLinks.map((link, idx) => (
+                                <a 
+                                  key={idx}
+                                  href={link.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-center justify-between p-3 bg-stone-50 border border-stone-100 hover:border-amber-700/50 hover:bg-white transition-all text-[11px] font-medium text-stone-600 hover:text-amber-900"
+                                >
+                                  <span className="truncate pr-4">{link.label}</span>
+                                  <ExternalLink size={12} className="shrink-0" />
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Fullscreen Document Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-[100] bg-stone-900/95 backdrop-blur-md flex flex-col items-center justify-center p-4 md:p-8 animate-fade-in">
+          {/* Modal Header */}
+          <div className="w-full max-w-7xl flex justify-between items-center mb-4 text-white">
+            <div className="flex items-center gap-4">
+              <FileText size={24} className="text-amber-500" />
+              <div>
+                <h3 className="text-lg font-serif">{activeProject.title}</h3>
+                <p className="text-[10px] uppercase tracking-widest text-stone-400">{activeProject.category}</p>
+              </div>
+            </div>
+            <button 
+              onClick={toggleModal}
+              className="w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 flex items-center justify-center transition-colors group"
+            >
+              <X size={24} className="group-hover:rotate-90 transition-transform duration-300" />
+            </button>
+          </div>
+
+          {/* Expanded Viewer Frame */}
+          <div className="w-full max-w-7xl flex-grow bg-stone-200 rounded-sm shadow-2xl overflow-hidden relative border border-stone-700">
+            {activeProject.pdfUrl ? (
+              <iframe 
+                src={`${activeProject.pdfUrl}#toolbar=1`}
+                className="w-full h-full border-none"
+                title={`${activeProject.title} Fullscreen`}
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <p className="text-stone-500 font-serif">Document could not be loaded in fullscreen.</p>
+              </div>
+            )}
+          </div>
+
+          {/* Footer Controls */}
+          <div className="mt-6 flex gap-4">
+             {activeProject.pdfUrl && (
+              <a 
+                href={activeProject.pdfUrl} 
+                download
+                className="flex items-center gap-2 px-6 py-2 bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs uppercase tracking-widest rounded-sm transition-colors shadow-lg"
+              >
+                <Download size={14} /> Download File
+              </a>
+            )}
+            <button 
+              onClick={toggleModal}
+              className="px-6 py-2 border border-stone-500 text-stone-300 hover:text-white hover:border-white font-bold text-xs uppercase tracking-widest rounded-sm transition-colors"
+            >
+              Close Viewer
+            </button>
+          </div>
+        </div>
       )}
-    </section>
+    </>
   );
 };
